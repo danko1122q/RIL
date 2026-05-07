@@ -1,0 +1,25 @@
+; hello.ril — print "Hello, RIL!\n" to stdout
+;
+; Trick: CALL pushes the return address (= &msg) onto the stack,
+; then jumps to _after_msg. POP rsi captures that address.
+; This gives us a position-independent pointer to the string data.
+
+.org    0x400000
+.entry  _start
+
+_start:
+    CALL  _after_msg       ; push &_msg on stack, jump past the data
+
+_msg:
+    .ascii "Hello, RIL!\n"  ; 12 bytes of raw data in the code stream
+
+_after_msg:
+    POP   rsi              ; rsi = address of _msg
+    MOV   rax, 1           ; sys_write
+    MOV   rdi, 1           ; fd = stdout
+    MOV   rdx, 12          ; length = 12
+    SYSCALL
+
+    MOV   rax, 60          ; sys_exit
+    XOR   rdi, rdi         ; exit code = 0
+    SYSCALL

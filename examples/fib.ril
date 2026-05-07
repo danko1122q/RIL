@@ -1,0 +1,30 @@
+; fib.ril — compute fib(10) = 55, exit with result
+;
+;   rax = fib(n-2)
+;   rbx = fib(n-1)
+;   rcx = counter
+;   rdx = temp
+
+.org    0x400000
+.entry  _start
+
+_start:
+    MOV  rax, 0        ; fib(0)
+    MOV  rbx, 1        ; fib(1)
+    MOV  rcx, 2        ; start from fib(2)
+
+fib_loop:
+    CMP  rcx, 11       ; stop when counter == 11
+    JGE  fib_done
+
+    MOV  rdx, rbx      ; temp = fib(n-1)
+    ADD  rbx, rax      ; fib(n) = fib(n-2) + fib(n-1)
+    MOV  rax, rdx      ; fib(n-2) = old fib(n-1)
+    INC  rcx
+    JMP  fib_loop
+
+fib_done:
+    ; rbx = fib(10) = 55
+    MOV  rdi, rbx
+    MOV  rax, 60
+    SYSCALL

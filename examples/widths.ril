@@ -1,0 +1,14 @@
+; widths.ril — demo 32-bit dan 8-bit sub-registers
+; Hitung: al = 200, bl = 55, al = al - bl → rax = 145
+; Lalu MOVZX rax, al → rax = 145, exit dengan kode itu
+
+_start:
+    MOV  al, 200          ; 8-bit: rax.low = 200
+    MOV  bl, 55           ; 8-bit: rbx.low = 55
+    SUB  al, bl           ; 8-bit: al = 200 - 55 = 145
+
+    MOVZX rax, al         ; zero-extend al → rax (= 145)
+
+    MOV  rdi, rax         ; exit code = 145
+    MOV  rax, 60          ; sys_exit
+    SYSCALL

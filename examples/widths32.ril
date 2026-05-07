@@ -1,0 +1,10 @@
+; widths32.ril — demo 32-bit registers (zero-extends ke 64)
+; Hitung 7 * 6 = 42 pakai operand 32-bit, exit dengan 42
+
+_start:
+    MOV  eax, 7           ; 32-bit: eax = 7  (rax = 7, high bits = 0)
+    MOV  ecx, 6           ; 32-bit: ecx = 6
+    IMUL rax, rcx         ; 64-bit: rax = 7 * 6 = 42
+    MOV  rdi, rax         ; exit code = 42
+    MOV  rax, 60          ; sys_exit
+    SYSCALL

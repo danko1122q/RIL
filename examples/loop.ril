@@ -1,0 +1,18 @@
+; loop.ril — count from 1 to 10, exit with 10
+; Demonstrates: XOR, INC, CMP, JL, JMP
+
+.org    0x400000
+.entry  _start
+
+_start:
+    XOR  rax, rax      ; counter = 0
+
+loop:
+    INC  rax
+    CMP  rax, 10
+    JL   loop
+
+    ; exit with rax = 10
+    MOV  rdi, rax
+    MOV  rax, 60
+    SYSCALL

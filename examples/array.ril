@@ -1,0 +1,32 @@
+; array.ril — stack-allocated "array" using [reg+disp] addressing
+;
+; Allocates 4 qwords on the stack, stores values 10,20,30,40,
+; then loads arr[2] = 30 and exits with it.
+;
+; Demonstrates: SUB rsp, MOV [rsp+disp], MOV reg,[rsp+disp], LEA
+
+.org    0x400000
+.entry  _start
+
+_start:
+    SUB  rsp, 32           ; allocate 4 * 8 bytes
+
+    MOV  rax, 10
+    MOV  [rsp+0], rax      ; arr[0] = 10
+
+    MOV  rax, 20
+    MOV  [rsp+8], rax      ; arr[1] = 20
+
+    MOV  rax, 30
+    MOV  [rsp+16], rax     ; arr[2] = 30
+
+    MOV  rax, 40
+    MOV  [rsp+24], rax     ; arr[3] = 40
+
+    ; load arr[2]
+    MOV  rdi, [rsp+16]     ; rdi = 30
+
+    ADD  rsp, 32           ; restore stack
+
+    MOV  rax, 60           ; sys_exit  (exit code = 30)
+    SYSCALL

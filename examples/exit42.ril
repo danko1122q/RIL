@@ -1,0 +1,10 @@
+; exit42.ril — exit with code 42
+; Demonstrates: MOV reg,imm  SYSCALL
+
+.org    0x400000
+.entry  _start
+
+_start:
+    MOV  rdi, 42    ; exit code
+    MOV  rax, 60    ; sys_exit
+    SYSCALL

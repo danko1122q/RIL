@@ -1,0 +1,23 @@
+; setcc.ril — branchless absolute value using SETCC + CMOV
+; Hitung |rax - rbx| tanpa JMP
+; Input: rax=10, rbx=30 → |10-30| = 20
+; Exit code = 20
+
+_start:
+    MOV  rax, 10
+    MOV  rbx, 30
+
+    ; Hitung selisih dua arah
+    MOV  rcx, rax         ; rcx = 10
+    SUB  rcx, rbx         ; rcx = 10 - 30 = -20  (negative)
+
+    MOV  rdx, rbx         ; rdx = 30
+    SUB  rdx, rax         ; rdx = 30 - 10 = 20   (positive)
+
+    ; CMP rcx, 0 — pilih yang positif
+    CMP  rcx, 0
+    CMOVL rax, rdx        ; if rcx < 0: rax = rdx (20)
+
+    MOV  rdi, rax         ; exit code = 20
+    MOV  rax, 60
+    SYSCALL

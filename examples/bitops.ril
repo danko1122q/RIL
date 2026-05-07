@@ -1,0 +1,24 @@
+; bitops.ril — operasi bit: ROL, ROR, BSF, BSR, POPCNT, SBB
+; exit code = 7
+
+_start:
+    ; ROL rax, 1 — putar kiri 1 bit: 0b10000000...01 → 0b01...10
+    MOV  rax, 1
+    ROL  rax, 3           ; rax = 8
+
+    ; ROR rax, 1 — putar kanan: 8 → 4
+    ROR  rax, 1           ; rax = 4
+
+    ; BSF: cari bit pertama yang set di rbx
+    MOV  rbx, 0b11100000  ; = 224
+    BSF  rcx, rbx         ; rcx = 5 (bit ke-5 pertama set)
+
+    ; POPCNT: hitung bit yang set di rbx
+    POPCNT rdx, rbx       ; rdx = 3 (224 = 0b11100000 → 3 bit set)
+
+    ; Hasil: rdx=3, rcx=5, rax=4 → exit = rdx + rax = 7
+    ADD  rax, rdx         ; rax = 4+3 = 7
+
+    MOV  rdi, rax
+    MOV  rax, 60
+    SYSCALL
